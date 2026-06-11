@@ -22,6 +22,62 @@ An interactive Data Science & AI application built to explore team strengths, mo
 
 ---
 
+## 🧠 Problems Solved
+
+1.  **Relational Inconsistencies**:
+    - Resolved structural anomalies in the raw datasets, aligning missing powerhouse teams and correcting invalid match configurations.
+2.  **Matchup Simulation & xG Modeling**:
+    - Built a robust, matchup-centric model that predicts expected goals (xG) for any two teams based on their historical profiles and custom tactical adjustments.
+3.  **Probabilistic Outcome Resolution**:
+    - Converted expected goal scores into definitive win/draw/loss probabilities using Poisson distribution modeling, allowing for realistic bracket simulations.
+
+---
+
+## 🧹 Data Cleaning & Preparation Pipeline
+
+The raw data contained two critical relational anomalies that were resolved in the pipeline:
+1.  **The Ghost Teams Alignment**:
+    - Five powerhouse teams (`Brazil`, `Canada`, `Switzerland`, `Mexico`, and `Jordan`) were missing from the advancement predictions, replaced by five placeholder labels (`Ghost Team 1` through `Ghost Team 5`).
+    - By analyzing group structures and base probabilities, we mapped:
+      - `Ghost Team 1` ➔ `Canada` (Group B)
+      - `Ghost Team 2` ➔ `Mexico` (Group A)
+      - `Ghost Team 3` ➔ `Switzerland` (Group B)
+      - `Ghost Team 4` ➔ `Jordan` (Group J - group corrected from A to J to balance group sizes)
+      - `Ghost Team 5` ➔ `Brazil` (Group C)
+2.  **Invalid Match Predictions**:
+    - Removed 5 matches in `wc2026_match_predictions.csv` containing invalid `home_team_id` values (e.g. `20003`, `21752`, `54616`, `80525`, `83066`) which caused logical contradictions (such as South Africa playing 5 group matches instead of 3).
+3.  **Consolidated Master Export**:
+    - Merged `wc2026_teams.csv`, `wc2026_team_tournament_stats.csv`, and the cleaned `wc2026_advancement_predictions.csv` into a unified team profile dataset: `wc2026_consolidated_master.csv` (48 rows, 36 columns) saved in `data/processed/`.
+
+---
+
+## 🔬 Analytical & Modeling Process
+
+1.  **Exploratory Data Analysis (EDA)**:
+    - Analyzed team distributions (squad age, market value, offensive/defensive ratings).
+    - Conducted group stage balance checks to find competitive hotspots.
+2.  **Feature Engineering**:
+    - Constructed head-to-head matchup attributes, including differences (e.g. `fifa_ranking_diff`, `offensive_rating_diff`, `squad_market_value_diff`) and financial ratios (`squad_market_value_ratio`) to feed the goal predictor.
+3.  **Predictive Modeling**:
+    - **Matchup Stacking**: Reshaped the 43 match outcomes into 86 team scoring observations.
+    - **Ridge Regression**: Trained a symmetric expected goals (xG) model to prevent overfitting and enforce logical coefficients (e.g., higher offense increases goals; higher opponent defense decreases goals):
+      $$\text{Expected Goals (xG)} = w_1 \cdot \text{offensive\_rating} + w_2 \cdot \text{possession\_avg\_pct} + w_3 \cdot \text{recent\_form\_score} + w_4 \cdot \text{xg\_per90} + w_5 \cdot \text{opp\_defensive\_rating} + w_6 \cdot \text{opp\_clean\_sheet\_rate} + w_7 \cdot \text{is\_home} + \text{intercept}$$
+4.  **Poisson Probabilities**:
+    - Expected goals ($\lambda$) are translated into individual scoring probabilities:
+      $$P(k) = \frac{\lambda^k e^{-\lambda}}{k!}$$
+    - A joint probability matrix (up to 10 goals) computes the precise probability of a Home Win, Draw, and Away Win.
+
+---
+
+## 💡 Key Insights & Discoveries
+
+1.  **Primary Contenders**: Argentina, France, Brazil, and England lead the simulation with the highest baseline championship probabilities.
+2.  **Advancement Success Correlates**: Squad market value, tactical ratings, and xG per 90 show the strongest correlations with advancing to final rounds. Interestingly, squad average age shows negligible correlation, implying tactical depth is far more critical.
+3.  **Group of Death**: Groups with low average FIFA ranking (e.g., Groups A, C, and H) contain highly competitive, balanced matchups. Groups I and J represent high-value financial powerhouse clusters.
+4.  **Match Dynamics**: Attendance correlates positively with match importance and later stages. Predicted goal rates increase in the knockout stage, indicating matches are simulated to be more open and offensive.
+
+---
+
 ## 📂 Project Structure
 
 ```text
@@ -88,28 +144,16 @@ Then, open your web browser and navigate to:
 
 ---
 
-## 🧠 AI & Simulation Modeling
+## 📸 Screenshots
 
-### expected Goals (xG) Model
-We stack the 43 historical match predictions to train a symmetric goal scoring model (86 samples). The Expected Goals (xG) scored by a team is calculated as:
-$$\text{Expected Goals (xG)} = w_1 \cdot \text{offense\_rating} + w_2 \cdot \text{possession} + w_3 \cdot \text{form} + w_4 \cdot \text{xg\_per90} + w_5 \cdot \text{opp\_defense} + w_6 \cdot \text{opp\_cleansheet} + w_7 \cdot \text{is\_home} + \text{intercept}$$
-
-The weights were trained using a Ridge Regression model to prevent overfitting and ensure intuitive directions (e.g., higher offense increases goals; higher opponent defense decreases goals).
-
-### Poisson Probabilities
-Match probabilities are computed using the Poisson distribution. For a team with expected goals $\lambda$, the probability of scoring $k$ goals is:
-$$P(k) = \frac{\lambda^k e^{-\lambda}}{k!}$$
-
-By computing the joint probability matrix (up to 10 goals for each team), we determine the precise probability of a Home Win, a Draw, and an Away Win.
-
-## Groups
+### Groups
 ![alt text](image.png)
 
-## AI Sandbox
+### AI Sandbox
 ![alt text](image-1.png)
 
-## Contenders Hub
+### Contenders Hub
 ![alt text](<Screenshot 2026-06-11 150708.png>)
 
-## Bracket Simulator
+### Bracket Simulator
 ![alt text](<Screenshot 2026-06-11 150744.png>)
