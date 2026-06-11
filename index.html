@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIFA World Cup 2026 AI Simulator & Tactical Sandbox</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="app-container">
+        <!-- Dashboard Header -->
+        <header class="app-header">
+            <div class="header-logo">
+                <i class="fa-solid fa-trophy trophy-glow"></i>
+                <div class="header-text">
+                    <h1>WORLD CUP 2026</h1>
+                    <span class="badge-gold">AI SIMULATOR & TACTICAL SANDBOX</span>
+                </div>
+            </div>
+            
+            <nav class="tab-navigation">
+                <button class="nav-btn active" data-tab="contenders">
+                    <i class="fa-solid fa-users"></i> Contenders Hub
+                </button>
+                <button class="nav-btn" data-tab="sandbox">
+                    <i class="fa-solid fa-sliders"></i> AI Match Sandbox
+                </button>
+                <button class="nav-btn" data-tab="simulator">
+                    <i class="fa-solid fa-diagram-project"></i> Bracket Simulator
+                </button>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="app-main">
+            <!-- Tab 1: Contenders Hub -->
+            <section id="tab-contenders" class="tab-content active">
+                <div class="toolbar glass-panel">
+                    <div class="search-bar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="team-search" placeholder="Search team by name...">
+                    </div>
+                    <div class="filter-group">
+                        <select id="filter-group-stage">
+                            <option value="all">All Groups</option>
+                            <option value="A">Group A</option>
+                            <option value="B">Group B</option>
+                            <option value="C">Group C</option>
+                            <option value="D">Group D</option>
+                            <option value="E">Group E</option>
+                            <option value="F">Group F</option>
+                            <option value="G">Group G</option>
+                            <option value="H">Group H</option>
+                            <option value="I">Group I</option>
+                            <option value="J">Group J</option>
+                            <option value="K">Group K</option>
+                            <option value="L">Group L</option>
+                        </select>
+                        <select id="filter-confederation">
+                            <option value="all">All Confederations</option>
+                            <option value="UEFA">UEFA (Europe)</option>
+                            <option value="CONMEBOL">CONMEBOL (S. America)</option>
+                            <option value="CONCACAF">CONCACAF (N. America)</option>
+                            <option value="CAF">CAF (Africa)</option>
+                            <option value="AFC">AFC (Asia)</option>
+                            <option value="OFC">OFC (Oceania)</option>
+                        </select>
+                        <select id="sort-by">
+                            <option value="prob">Sort by Win Prob</option>
+                            <option value="rank">Sort by FIFA Rank</option>
+                            <option value="value">Sort by Squad Value</option>
+                            <option value="name">Sort by Name</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="team-grid" id="teams-container">
+                    <!-- Dynamic Team Cards inserted here by JS -->
+                    <div class="loading-state">
+                        <i class="fa-solid fa-circle-notch fa-spin"></i> Loading contenders...
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 2: AI Match Sandbox -->
+            <section id="tab-sandbox" class="tab-content">
+                <div class="sandbox-layout">
+                    <!-- Team A (Home) Panel -->
+                    <div class="sandbox-panel glass-panel team-panel home-panel">
+                        <div class="panel-header">
+                            <span class="panel-tag home-tag">HOME</span>
+                            <select id="team-a-select" class="team-selector"></select>
+                        </div>
+                        <div class="squad-overview" id="team-a-overview">
+                            <!-- JS will inject rating badges -->
+                        </div>
+                        <div class="sliders-container">
+                            <h3><i class="fa-solid fa-gauge-high"></i> Tactical Parameters</h3>
+                            <div class="slider-group">
+                                <label>Offensive Rating <span class="val-display" id="val-a-offensive">0</span></label>
+                                <input type="range" id="slide-a-offensive" min="1" max="10" step="0.1">
+                            </div>
+                            <div class="slider-group">
+                                <label>Defensive Rating <span class="val-display" id="val-a-defensive">0</span></label>
+                                <input type="range" id="slide-a-defensive" min="1" max="10" step="0.1">
+                            </div>
+                            <div class="slider-group">
+                                <label>Possession % <span class="val-display" id="val-a-possession">0%</span></label>
+                                <input type="range" id="slide-a-possession" min="20" max="80" step="1">
+                            </div>
+                            <div class="slider-group">
+                                <label>Recent Form <span class="val-display" id="val-a-form">0</span></label>
+                                <input type="range" id="slide-a-form" min="1" max="10" step="0.1">
+                            </div>
+                            <div class="slider-group">
+                                <label>xG per 90 <span class="val-display" id="val-a-xg">0</span></label>
+                                <input type="range" id="slide-a-xg" min="0.1" max="3.0" step="0.05">
+                            </div>
+                            <div class="slider-group">
+                                <label>Clean Sheet Rate <span class="val-display" id="val-a-cleansheet">0%</span></label>
+                                <input type="range" id="slide-a-cleansheet" min="0.0" max="1.0" step="0.05">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sandbox Display (Center Outcome) -->
+                    <div class="sandbox-display glass-panel">
+                        <div class="match-stage-title">AI MATCH SANDBOX</div>
+                        
+                        <div class="vs-container">
+                            <div class="vs-team-name" id="display-team-a">Team A</div>
+                            <div class="vs-divider">VS</div>
+                            <div class="vs-team-name" id="display-team-b">Team B</div>
+                        </div>
+
+                        <!-- Expected Goals (xG) Output -->
+                        <div class="xg-outputs">
+                            <div class="xg-score">
+                                <span class="xg-val" id="xg-a-val">0.00</span>
+                                <span class="xg-label">Expected goals (xG)</span>
+                                <span class="xg-val" id="xg-b-val">0.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Match Outcome Odds -->
+                        <div class="outcome-odds">
+                            <h3><i class="fa-solid fa-chart-pie"></i> Match Probabilities</h3>
+                            
+                            <div class="odds-bar-container">
+                                <div class="odds-bar home-odds" id="bar-home" style="width: 33%">Home Win <span id="lbl-home-prob">33%</span></div>
+                                <div class="odds-bar draw-odds" id="bar-draw" style="width: 34%">Draw <span id="lbl-draw-prob">34%</span></div>
+                                <div class="odds-bar away-odds" id="bar-away" style="width: 33%">Away Win <span id="lbl-away-prob">33%</span></div>
+                            </div>
+                            
+                            <div class="odds-details">
+                                <div class="odd-item"><span class="dot home-dot"></span> <span id="name-a-label">Home</span>: <strong id="val-home-prob">33.3%</strong></div>
+                                <div class="odd-item"><span class="dot draw-dot"></span> Draw: <strong id="val-draw-prob">33.3%</strong></div>
+                                <div class="odd-item"><span class="dot away-dot"></span> <span id="name-b-label">Away</span>: <strong id="val-away-prob">33.3%</strong></div>
+                            </div>
+                        </div>
+
+                        <!-- Simulation Output -->
+                        <div class="predicted-scoreline glass-inner">
+                            <span class="pred-title">AI PREDICTED WINNER</span>
+                            <h2 id="predicted-winner-display">TIE / DRAW</h2>
+                            <div class="score-projection" id="projected-score-display">1 - 1</div>
+                        </div>
+                    </div>
+
+                    <!-- Team B (Away) Panel -->
+                    <div class="sandbox-panel glass-panel team-panel away-panel">
+                        <div class="panel-header">
+                            <span class="panel-tag away-tag">AWAY</span>
+                            <select id="team-b-select" class="team-selector"></select>
+                        </div>
+                        <div class="squad-overview" id="team-b-overview">
+                            <!-- JS will inject rating badges -->
+                        </div>
+                        <div class="sliders-container">
+                            <h3><i class="fa-solid fa-gauge-high"></i> Tactical Parameters</h3>
+                            <div class="slider-group">
+                                <label>Offensive Rating <span class="val-display" id="val-b-offensive">0</span></label>
+                                <input type="range" id="slide-b-offensive" min="1" max="10" step="0.1">
+                            </div>
+                            <div class="slider-group">
+                                <label>Defensive Rating <span class="val-display" id="val-b-defensive">0</span></label>
+                                <input type="range" id="slide-b-defensive" min="1" max="10" step="0.1">
+                            </div>
+                            <div class="slider-group">
+                                <label>Possession % <span class="val-display" id="val-b-possession">0%</span></label>
+                                <input type="range" id="slide-b-possession" min="20" max="80" step="1">
+                            </div>
+                            <div class="slider-group">
+                                <label>Recent Form <span class="val-display" id="val-b-form">0</span></label>
+                                <input type="range" id="slide-b-form" min="1" max="10" step="0.1">
+                            </div>
+                            <div class="slider-group">
+                                <label>xG per 90 <span class="val-display" id="val-b-xg">0</span></label>
+                                <input type="range" id="slide-b-xg" min="0.1" max="3.0" step="0.05">
+                            </div>
+                            <div class="slider-group">
+                                <label>Clean Sheet Rate <span class="val-display" id="val-b-cleansheet">0%</span></label>
+                                <input type="range" id="slide-b-cleansheet" min="0.0" max="1.0" step="0.05">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 3: Bracket Simulator -->
+            <section id="tab-simulator" class="tab-content">
+                <div class="simulator-layout">
+                    <!-- Simulator Control Panel -->
+                    <div class="sim-sidebar glass-panel">
+                        <h2>Tournament Simulator</h2>
+                        <p>Run a full simulation of the FIFA World Cup 2026. The simulation matches teams using the trained AI goal predictor, incorporating home advantage and group stages.</p>
+                        
+                        <button class="btn btn-primary" id="btn-run-simulation">
+                            <i class="fa-solid fa-play"></i> Run Simulation
+                        </button>
+                        <button class="btn btn-secondary" id="btn-reset-simulation">
+                            <i class="fa-solid fa-rotate-left"></i> Reset
+                        </button>
+
+                        <div class="simulation-status" id="sim-status-box">
+                            <span class="status-indicator"></span> Ready to simulate
+                        </div>
+
+                        <div class="sim-log-panel">
+                            <h3><i class="fa-solid fa-list-check"></i> Simulation Logs</h3>
+                            <div class="sim-log" id="sim-log">
+                                <em>Logs will appear here once the simulation runs.</em>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bracket Output Board -->
+                    <div class="bracket-board glass-panel">
+                        <div class="bracket-stages-nav">
+                            <button class="stage-nav-btn active" data-stage="groups">Group Stages</button>
+                            <button class="stage-nav-btn" data-stage="knockouts">Knockout Bracket</button>
+                        </div>
+
+                        <!-- Groups View -->
+                        <div id="bracket-groups-view" class="bracket-stage-content active">
+                            <div class="group-standings-grid" id="group-standings-container">
+                                <div class="empty-bracket">
+                                    <i class="fa-solid fa-trophy"></i>
+                                    <p>Run the simulation to calculate group standings.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Knockout Bracket View -->
+                        <div id="bracket-knockouts-view" class="bracket-stage-content">
+                            <div class="bracket-grid" id="bracket-grid-container">
+                                <div class="empty-bracket">
+                                    <i class="fa-solid fa-network-wired"></i>
+                                    <p>Run the simulation to populate the knockout bracket.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="app-footer">
+            <p>&copy; 2026 FIFA World Cup AI Simulator. Built with Advanced Sports Analytics and Explainable AI modeling.</p>
+        </footer>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>

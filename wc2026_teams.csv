@@ -1,0 +1,49 @@
+team_id,team_name,group_stage,confederation,fifa_ranking_2026,wc_titles,head_coach,squad_market_value_meur,offensive_rating,defensive_rating,champion_probability,wc_appearances,avg_goals_scored_last10,avg_goals_conceded_last10,press_intensity
+102657,Mexico,A,CONCACAF,16,5,Javier Aguirre,888.3,7.27,10,0.0108,7,1.82,0.51,8.52
+715011,South Africa,A,CAF,68,0,Hugo Broos,174.7,4.84,6.32,0.0021,1,1.17,2.28,9.3
+207622,South Korea,A,AFC,23,0,Hong Myung-bo,932.9,8.58,8.14,0.0052,4,1.81,0.7,8.33
+224906,Czech Republic,A,UEFA,37,0,Ivan Hasek,644.4,6.36,7.77,0.0025,4,1.49,1.51,8.56
+778636,Canada,B,CONCACAF,44,0,Jesse Marsch,530.0,6.21,5.42,0.0061,2,1.57,1.31,6.63
+636685,Bosnia Herzegovina,B,UEFA,63,0,Sergej Barbarez,272.4,5.63,5.27,0.0165,1,0.79,1.88,8.78
+956436,Qatar,B,AFC,58,0,Marquez Lopez,295.0,5.55,5.81,0.0092,3,0.5,1.52,7.55
+983322,Switzerland,B,UEFA,19,0,Murat Yakin,832.3,8.59,8.79,0.0107,4,1.97,1.3,6.29
+818461,Brazil,C,CONMEBOL,5,5,Dorival Junior,1021.8,9.27,8.98,0.13,9,2.67,0.31,9.19
+882206,Morocco,C,CAF,14,0,Walid Regragui,1003.6,8.62,9.07,0.0116,2,2.06,0.59,6.59
+516512,Haiti,C,CONCACAF,83,0,Marc Collat,44.9,3.94,4.98,0.0114,1,0.3,2.15,5.24
+910625,Scotland,C,UEFA,39,0,Steve Clarke,671.6,5.98,8.33,0.0082,2,2.03,1.49,7.73
+464545,USA,D,CONCACAF,11,0,Mauricio Pochettino,1169.9,9.23,9.18,0.0096,10,2.09,0.47,9.07
+494625,Paraguay,D,CONMEBOL,64,0,Gustavo Alfaro,239.8,4.2,5.69,0.0047,2,0.73,1.69,7.62
+401193,Australia,D,AFC,25,0,Tony Popovic,814.8,8.08,9.19,0.0108,6,2.3,1.08,5.37
+112046,Turkey,D,UEFA,29,0,Vincenzo Montella,799.0,7.82,7.89,0.0159,3,1.56,0.86,7.89
+334130,Germany,E,UEFA,13,4,Julian Nagelsmann,770.5,8.75,8.76,0.09,18,2.3,0.68,7.81
+216115,Curaçao,E,CONCACAF,74,0,Arsene Wenger,81.5,3.99,5.55,0.0159,1,0.51,2.09,5.37
+320436,Ivory Coast,E,CAF,48,0,Emerse Fae,474.8,7.08,6.63,0.0066,4,1.46,1.73,6.72
+768695,Ecuador,E,CONMEBOL,44,0,Sebastian Beccacece,544.4,6.08,6.85,0.0035,4,1.41,1.4,4.97
+751673,Netherlands,F,UEFA,7,0,Ronald Koeman,690.4,9.14,10,0.06,11,2.43,0.51,4.64
+429497,Japan,F,AFC,17,0,Hajime Moriyasu,1043.2,8.19,9.54,0.0147,7,2.16,1.18,5.9
+435003,Sweden,F,UEFA,24,0,Jon Dahl Tomasson,903.3,8.0,7.55,0.011,12,1.82,0.86,8.41
+202814,Tunisia,F,CAF,30,0,Jalel Kadri,659.2,7.38,8.01,0.003,6,1.42,1.45,7.73
+184644,Belgium,G,UEFA,3,0,Domenico Tedesco,529.1,9.5,10,0.04,6,2.59,0.5,5.78
+638535,Egypt,G,CAF,35,0,Hossam Hassan,576.6,7.92,6.58,0.0061,3,1.73,1.18,5.68
+683594,Iran,G,AFC,22,0,Amir Ghalenoei,820.4,8.77,8.89,0.0178,6,2.11,0.77,6.78
+921426,New Zealand,G,OFC,91,0,Darren Bazeley,51.9,2.69,3.47,0.0085,2,0.3,2.11,6.63
+905427,Spain,H,UEFA,8,1,Luis de la Fuente,894.9,9.71,9.84,0.1,16,2.53,0.63,5.96
+887507,Cape Verde,H,CAF,71,0,Pedro Leitao,147.8,5.06,5.37,0.0161,1,0.67,2.14,8.14
+363730,Saudi Arabia,H,AFC,56,0,Roberto Mancini,389.1,5.88,5.83,0.0087,4,1.05,1.59,9.28
+614102,Uruguay,H,CONMEBOL,18,2,Marcelo Bielsa,318.2,10,9.45,0.03,14,2.11,0.91,7.11
+562521,France,I,UEFA,2,2,Didier Deschamps,1389.3,10,9.78,0.15,16,2.67,0.72,6.39
+700381,Senegal,I,CAF,20,0,Aliou Cisse,974.7,7.95,7.72,0.0049,4,2.47,0.97,7.21
+614750,Iraq,I,AFC,58,0,Jesus Casas,335.4,6.03,5.26,0.0057,1,1.42,1.69,6.59
+954340,Norway,I,UEFA,31,0,Stale Solbakken,836.1,7.97,8.47,0.0034,1,1.76,1.18,8.83
+351589,Argentina,J,CONMEBOL,1,3,Lionel Scaloni,877.7,10,9.43,0.18,9,2.47,0.44,8.7
+812390,Algeria,J,CAF,52,0,Vladimir Petkovic,436.1,5.85,6.57,0.0055,2,1.03,1.53,8.23
+744039,Austria,J,UEFA,26,0,Ralf Rangnick,900.3,7.79,7.63,0.0146,4,1.63,0.94,8.81
+473960,Jordan,J,AFC,87,0,Hussein Ammouta,48.1,2.5,4.08,0.015,2,0.68,2.01,6.06
+866025,Portugal,K,UEFA,6,0,Roberto Martinez,673.1,9.03,9.95,0.08,9,1.89,1.11,7.12
+571497,DR Congo,K,CAF,61,0,Sébastien Desabre,277.2,5.42,5.82,0.0068,2,0.75,1.66,8.07
+626925,Uzbekistan,K,AFC,66,0,Srecko Katanec,184.8,5.23,4.96,0.0156,1,0.76,1.62,4.72
+730226,Colombia,K,CONMEBOL,12,0,Nestor Lorenzo,987.3,7.75,8.77,0.015,9,1.79,0.2,5.02
+674421,England,L,UEFA,5,0,Gareth Southgate,981.8,9.12,10,0.11,17,2.34,0.23,5.45
+541046,Croatia,L,UEFA,10,0,Zlatko Dalic,1175.7,9.08,9.77,0.0041,6,1.62,1.14,7.65
+914295,Ghana,L,CAF,60,0,Otto Addo,331.3,4.49,4.66,0.0077,4,1.07,1.27,8.88
+944246,Panama,L,CONCACAF,49,0,Thomas Christiansen,470.2,6.06,6.43,0.007,2,1.32,1.53,5.08

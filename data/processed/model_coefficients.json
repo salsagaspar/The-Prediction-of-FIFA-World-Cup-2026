@@ -1,0 +1,21 @@
+{
+    "features": [
+        "offensive_rating",
+        "possession_avg_pct",
+        "recent_form_score",
+        "xg_per90",
+        "opp_defensive_rating",
+        "opp_clean_sheet_rate",
+        "is_home"
+    ],
+    "coefficients": {
+        "offensive_rating": 0.24080486442886753,
+        "possession_avg_pct": 0.004615415112093318,
+        "recent_form_score": 0.06407123270739591,
+        "xg_per90": 0.39402859958118747,
+        "opp_defensive_rating": -0.07830870839276921,
+        "opp_clean_sheet_rate": 0.11937169329479626,
+        "is_home": 0.03598835952890818
+    },
+    "intercept": -0.043623180186671995
+}
